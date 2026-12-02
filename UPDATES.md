@@ -2,6 +2,18 @@
 
 Every re-port, source baseline, and public maintenance change, newest first.
 
+## 2026-12-02T10:00:00-06:00
+
+Re-ported the source research-stack change that added two seo tools. Release 2.9.1.
+
+- skill:research-stack: `references/focus/tags.json` adds `SER` and `WIN` to the seo lens;
+  `references/tool-registry.json` adds the `seranking` and `windsor` entries; the seo lens's tool
+  table gains their two rows. The manifest now matches its source byte for byte.
+- The source's page-set question was already ported (generalized) in an earlier release.
+- Lock unchanged: this port was made from the source commit, not by the maintainer's drift check.
+- Port differs from the source on purpose (outside review): Windsor.ai falls back to web search,
+  not Search Console, and the two rows sit in the lens's paid block with a `--free` skip.
+
 ## 2026-11-20T11:32:46-05:00
 
 Ported the "process is a toolbox" rule that the 2.8.0 re-sync skipped. The maintainer chose to

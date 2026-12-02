@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.9.1 - 2026-12-02
+
+- research-stack seo lens: two optional paid tools, SE Ranking (`[SER]`, rank tracking, audits,
+  local listings, AI search visibility) and Windsor.ai (`[WIN]`, GA4, Search Console, Ads and
+  Business Profile in one query). Each skips cleanly when not configured and falls back to a free
+  source (web search, Search Console).
+
 ## 2.9.0 - 2026-11-20
 
 - The process is a toolbox, not a chain. Whether a task gets a working plan, and whether it runs
