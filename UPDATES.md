@@ -11,6 +11,8 @@ Re-ported the source research-stack change that added two seo tools. Release 2.9
   table gains their two rows. The manifest now matches its source byte for byte.
 - The source's page-set question was already ported (generalized) in an earlier release.
 - Lock unchanged: this port was made from the source commit, not by the maintainer's drift check.
+- Port differs from the source on purpose (outside review): Windsor.ai falls back to web search,
+  not Search Console, and the two rows sit in the lens's paid block with a `--free` skip.
 
 ## 2026-11-20T11:32:46-05:00
 

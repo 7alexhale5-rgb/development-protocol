@@ -29,20 +29,20 @@ Add these to the Step 0.5 spine, merged with the topic's own sub-questions:
 Fire in a dedicated Step 4F block. Go down the tiers: use connected MCPs first, then API keys,
 then free fallbacks. Skip anything not relevant to the sub-questions.
 
-| Tool               | Tier            | Use it for                                                                                            | Skip when                                      |
-| ------------------ | --------------- | ----------------------------------------------------------------------------------------------------- | ---------------------------------------------- |
-| `dataforseo`       | paid (MCP)      | Keyword volume and difficulty, live SERPs, backlinks, LLM mentions                                    | `--free`, or one-off curiosity questions       |
-| `spyfu`            | paid (API)      | Competitor organic and paid keywords, years of ad history                                             | `--free`; no competitor named                  |
-| `semrush`          | paid (MCP)      | Keyword gap and domain analytics, when the team has a plan                                            | not configured                                 |
-| `ahrefs`           | paid (MCP)      | Backlink profile and Brand Radar AI visibility                                                        | not configured                                 |
-| `gsc`              | free (your own) | Real clicks, impressions and queries for the target property                                          | the target is not your property                |
-| `aeo-connector`    | internal        | If your team has an answer-engine visibility connector: tracked prompts and visibility for your brand | no such connector, or the brand is not tracked |
-| `pagespeed`        | free            | Lab plus field performance for the target URL                                                         | no target URL                                  |
-| `crux`             | free            | Field Core Web Vitals per origin and URL                                                              | low-traffic origin (no CrUX data)              |
-| `schema-validator` | free            | Structured-data validity and rich-result eligibility                                                  | no target URL                                  |
-| `firecrawl`        | freemium        | Map and crawl the target or a competitor for an on-page audit                                         | default depth with no target                   |
-| `seranking`        | paid (MCP)      | Rank tracking, audits, local listings, AI visibility                                                  | no plan or not configured                      |
-| `windsor`          | paid (MCP)      | GA4, Search Console, Ads and Business Profile in one query                                            | the target's sources are not connected         |
+| Tool               | Tier             | Use it for                                                                                            | Skip when                                      |
+| ------------------ | ---------------- | ----------------------------------------------------------------------------------------------------- | ---------------------------------------------- |
+| `dataforseo`       | paid (MCP)       | Keyword volume and difficulty, live SERPs, backlinks, LLM mentions                                    | `--free`, or one-off curiosity questions       |
+| `spyfu`            | paid (API)       | Competitor organic and paid keywords, years of ad history                                             | `--free`; no competitor named                  |
+| `semrush`          | paid (MCP)       | Keyword gap and domain analytics, when the team has a plan                                            | not configured                                 |
+| `ahrefs`           | paid (MCP)       | Backlink profile and Brand Radar AI visibility                                                        | not configured                                 |
+| `seranking`        | paid (MCP)       | Rank tracking, audits, local listings, AI visibility                                                  | `--free`; not configured                       |
+| `windsor`          | paid (connector) | GA4, Search Console, Ads and Business Profile in one query                                            | `--free`; sources not connected                |
+| `gsc`              | free (your own)  | Real clicks, impressions and queries for the target property                                          | the target is not your property                |
+| `aeo-connector`    | internal         | If your team has an answer-engine visibility connector: tracked prompts and visibility for your brand | no such connector, or the brand is not tracked |
+| `pagespeed`        | free             | Lab plus field performance for the target URL                                                         | no target URL                                  |
+| `crux`             | free             | Field Core Web Vitals per origin and URL                                                              | low-traffic origin (no CrUX data)              |
+| `schema-validator` | free             | Structured-data validity and rich-result eligibility                                                  | no target URL                                  |
+| `firecrawl`        | freemium         | Map and crawl the target or a competitor for an on-page audit                                         | default depth with no target                   |
 
 **Free-only path:** `pagespeed` + `crux` + `schema-validator` + web search scoped to the SERP
 (`"{query}"`, then read the top results) + `site:` queries for indexed-page counts. Say in the

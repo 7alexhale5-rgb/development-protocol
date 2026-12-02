@@ -1824,8 +1824,8 @@
     },
     "docs": "https://windsor.ai/",
     "verified": "2026-11-22",
-    "fallback": "gsc",
-    "notes": "Paid. Reads only the sources connected in the Windsor account. A claude.ai connector is named by id, so add its mcp__<id>__ prefix to detect locally."
+    "fallback": "websearch",
+    "notes": "Paid. Reads only the sources connected in the Windsor account; without it, GA4, Ads and Business Profile numbers are unavailable, so say so rather than substituting Search Console. A claude.ai connector is named by id, so add its mcp__<id>__ prefix to detect locally."
   },
   "xai-x-search": {
     "id": "xai-x-search",
