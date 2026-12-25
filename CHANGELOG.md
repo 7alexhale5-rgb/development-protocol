@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.10.0 - 2026-12-25
+
+- `/karpathy spec` plans the full version the user asked for. It no longer calls for a throwaway
+  first version or a hard gate between phases. Testing happens as the work goes, and a feature is
+  held back only for a named legal, privacy or money risk.
+
 ## 2.9.1 - 2026-12-02
 
 - research-stack seo lens: two optional paid tools, SE Ranking (`[SER]`, rank tracking, audits,

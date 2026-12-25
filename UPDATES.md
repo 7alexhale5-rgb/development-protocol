@@ -2,6 +2,16 @@
 
 Every re-port, source baseline, and public maintenance change, newest first.
 
+## 2026-12-25T13:51:17-06:00
+
+Ported the maintainer's new planning rule. Release 2.10.0.
+
+- skill:karpathy: the spec layer's ladder cadence (one thing per phase, a hard gate between
+  phases, a throwaway v1, stop at the threshold) is replaced by "plan the full version the user
+  asked for, test as you go, hold a feature back only for a named legal, privacy or money risk".
+  The explicit acceptance criteria and the failing acceptance check stay.
+- Lock unchanged: this port was made by hand, not by the maintainer's drift check.
+
 ## 2026-12-02T10:00:00-06:00
 
 Re-ported the source research-stack change that added two seo tools. Release 2.9.1.
