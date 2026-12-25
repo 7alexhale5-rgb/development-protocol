@@ -70,11 +70,10 @@ We're starting: $TOPIC.
 1. GOAL before task. If the work is non-trivial or ambiguous, run /brainstorm-stack. Interview the
    user (with a structured question tool if your agent has one) to pin the decision this work
    drives before any plan exists. Do not start from the task statement.
-2. SPEC via /planning-stack. Use the ladder cadence:
-   - each phase ships one runnable thing end to end, against a falsifiable gate number;
-   - a hard test gate sits between phases, and phases never collapse into one;
-   - a throwaway v1 comes first;
-   - stop when the threshold is met.
+2. SPEC via /planning-stack. Plan the full version the user asked for:
+   - build all of it, not a smaller first version;
+   - test as you go;
+   - hold a feature back only for a named legal, privacy or money risk.
    Acceptance criteria must be explicit and checkable. Write the acceptance check itself now,
    before building, and confirm it fails for the planned reason.
    For a UI/UX, page, app or client build, the visual half of the spec comes from /visual-spec.
