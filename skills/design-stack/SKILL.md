@@ -43,6 +43,11 @@ It satisfies the `design` row of the development-protocol checklist (see "Record
 
 ## Optional connected reference research
 
+**Look for something already made first.** Before designing a new screen, chart or interaction from nothing, run the short search in
+`references/made-already.md` of the bundled `/research-stack` skill (your own work, public Claude
+artifacts, public code). Write its one-line result in the design brief: what was reused, or that nothing fit. Skip
+it for fixes and small edits.
+
 For product screens, journeys and website sections, use an available Mobbin connection during
 Step 4. Read `references/mobbin.md` for routing, account checks, image handling and usage limits.
 Keep the reference and adaptation reason in the existing brief. Without access, use attributed
