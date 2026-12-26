@@ -57,6 +57,11 @@ Search the current repository for files and text that match TOPIC keywords:
 - File names: source and docs files (`**/*.{ts,tsx,js,jsx,py,go,rs,md}`) filtered by TOPIC words.
 - Content: search for TOPIC keywords to find existing code, TODO comments, and prior art.
 
+**Look for something already made first.** Before shaping an idea from nothing, run the short search in
+`references/made-already.md` of the bundled `/research-stack` skill (your own work, public Claude
+artifacts, public code). Write its one-line result in the brainstorm notes: what was reused, or that nothing fit. Skip
+it for fixes and small edits.
+
 ### 2b: Past notes and decisions
 
 Look for earlier thinking on the same topic inside the repo:

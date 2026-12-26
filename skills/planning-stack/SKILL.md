@@ -108,6 +108,11 @@ Ask 8 to 15 focused questions across six categories: **placement and filing**, *
 boundaries**, **edge cases and failure modes**, **technical constraints**, **tradeoffs**, and
 **validation**. The full bank is in `references/interview.md`.
 
+**Look for something already made first.** Before planning a new page, tool or feature from nothing, run the short search in
+`references/made-already.md` of the bundled `/research-stack` skill (your own work, public Claude
+artifacts, public code). Write its one-line result in the plan: what was reused, or that nothing fit. Skip
+it for fixes and small edits.
+
 **Placement runs first, and its duplicate search is a command, not a habit.** Before asking any
 question, run the search in `references/interview.md` category 1: does a home for this work
 already exist at any depth under any spelling, is it registered, was it retired under that name,

@@ -212,6 +212,11 @@ that the implementation exists.
 
 ---
 
+**Look for something already made first.** Before building a new page, tool or feature from nothing, run the short search in
+`references/made-already.md` of the bundled `/research-stack` skill (your own work, public Claude
+artifacts, public code). Write its one-line result in the task list, unless the plan already has it: what was reused, or that nothing fit. Skip
+it for fixes and small edits.
+
 ## Step 2: Classify the work
 
 Use risk, coupling and acceptance proof to classify work. File counts below are signals,

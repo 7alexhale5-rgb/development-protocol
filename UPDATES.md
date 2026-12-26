@@ -2,6 +2,16 @@
 
 Every re-port, source baseline, and public maintenance change, newest first.
 
+## 2026-12-26T09:45:42-06:00
+
+Ported the source research-stack change that adds public Claude artifacts. Release 2.11.0.
+
+- skill:research-stack: new `scripts/explore.py` and `references/made-already.md`, registry tool
+  `claude-explore`, ui-ux lens row, validator tag `EXPLORE`. `focus/tags.json` is unchanged.
+- skill:planning-stack, skill:design-stack, skill:build-stack, skill:brainstorm-stack: one
+  paragraph each that points to that page.
+- Lock unchanged: this port was made by hand, not by the maintainer's drift check.
+
 ## 2026-12-25T13:51:17-06:00
 
 Ported the maintainer's new planning rule. Release 2.10.0.

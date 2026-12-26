@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.11.0 - 2026-12-26
+
+- research-stack can search public Claude artifacts and open their source: `scripts/explore.py`,
+  tag `[EXPLORE:title]`, free, no key. It says when nothing fits.
+- `/planning-stack`, `/design-stack`, `/build-stack` and `/brainstorm-stack` look for something
+  already made before starting from nothing, and write down what was reused or that nothing fit.
+  The rule, coverage and licence limits are in research-stack's `references/made-already.md`.
+
 ## 2.10.0 - 2026-12-25
 
 - `/karpathy spec` plans the full version the user asked for. It no longer calls for a throwaway
