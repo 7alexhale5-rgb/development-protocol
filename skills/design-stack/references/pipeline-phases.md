@@ -450,10 +450,13 @@ Re-check when 0.2.0 ships. If npm is unavailable, mark the lint unverified.
 **Tools:** the critique procedure in `references/critique.md`, run by a fresh reviewer (a subagent
 if your agent supports it, a different model family, or a person) through Handoff Contract v1.
 
-**Outputs:** `CRITIQUE_REPORT`: findings ranked HIGH, MEDIUM, LOW.
+**Then, whenever a screen was rendered:** the builder fixes and answers the eight rows of
+`references/screen-checklist.md`. This part runs even when the critique is skipped.
+
+**Outputs:** `CRITIQUE_REPORT`: findings ranked HIGH, MEDIUM, LOW, and the filled checklist.
 
 **Skip when:** `--no-critique`, unless critique is mandatory for this change (see
-`references/critique.md`).
+`references/critique.md`). The flag skips the reviewer, not the checklist.
 
 **Failure modes:**
 

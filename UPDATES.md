@@ -2,6 +2,26 @@
 
 Every re-port, source baseline, and public maintenance change, newest first.
 
+## 2026-12-29T06:49:39-06:00
+
+Re-ported what changed in the source skills since the last port of each. Release 2.12.0.
+
+- skill:closeout-stack: task cards for work that someone else picks up, with
+  `scripts/cards_check.py`; approvals travel word for word; Step 10 checks its own files first.
+  Dropped: the source's team roles and message formats, which belong to a private setup.
+- skill:simplify: repeat the four tests until a pass finds nothing, at most 3 passes.
+- skill:build-stack: a Full Verify row for the repo's own app proof, and a simplicity read before the table.
+- skill:planning-stack: an eighth completeness question, is this the simplest full plan.
+- skill:design-stack: the treatments step compares ideas, shows motion interrupted and reduced,
+  and keeps an earlier pick for a scoped correction; new `references/screen-checklist.md`.
+  Dropped: a private pattern library and one paid image vendor's request format.
+- skill:1pct: the hook reads a chat log from its end instead of whole.
+- Looked at, nothing to port: audit-setup, brainstorm-stack, compound, devilsadvocate, icm,
+  karpathy, pathway, relentless, review-stack, ship, visual-spec (model names, private paths or
+  no change); development-protocol (no change). skill:commit: the source stopped asking before a
+  commit because its owner gave standing approval. That is a personal rule, so this copy still asks.
+- Lock unchanged: this port was made by hand, not by the maintainer's drift check.
+
 ## 2026-12-26T09:45:42-06:00
 
 Ported the source research-stack change that adds public Claude artifacts. Release 2.11.0.

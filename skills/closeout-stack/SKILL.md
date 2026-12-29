@@ -86,9 +86,17 @@ With no `--mode` flag, check these in order. The first match wins.
 | User typed a manual chain like "save, handoff, compound" (any subset)                      | **eod**   |
 | Nothing else matches                                                                       | **eod**   |
 
+### Who picks it up next
+
+Mode says when to stop. This says who continues: **you, on this account**, or **someone else**
+(another person, another account, or another agent such as Codex). Someone else cannot see this
+conversation, this app's session list or its timed jobs. What is not in a file, or not pushed, is
+lost to them. A usage limit or an account switch counts as `pivot`. When someone else picks it
+up, Step 6 also needs task cards.
+
 Report the mode before running:
 
-> **Closeout mode: eod | pivot | ship.** Running the closeout pipeline. Steps that ask before
+> **Closeout mode: eod | pivot | ship. Goes to: same account | <who>.** Running the closeout pipeline. Steps that ask before
 > running: <list>.
 
 ---
@@ -342,10 +350,29 @@ A good handoff lets a stranger continue without this conversation. It must have:
 - **Unknowns**: everything not verified, stated as unknown, never rounded up to done
 - **Next**: the exact next skill and task, and the next open checklist row if a work item exists
 - **Blockers**: or "none"
+- **Approvals**: each one copied word for word, with who gave it and when. Say what it covers and
+  add nothing. A send, a spend or a deletion that was waiting for a yes is still waiting: list it
+  that way.
+
+**Task cards.** When someone else picks the work up, add a `## Cards` section: one card for each
+open task, from the template in `references/templates.md`. Often nobody says the work is moving,
+so add the cards when you are not sure. A choice still waiting for an answer is open work too:
+its card is owned by whoever must decide. Then check the file:
+
+```bash
+python3 "<this skill's folder>/scripts/cards_check.py" .devproto/handoffs/<file>.md
+```
+
+Fix the file until it prints PASS. The script cannot know what is open, so it prints the card
+names. Compare them with your open work: a task without a card is one the next person never sees.
+Also list timed jobs and background waits by name. The next person needs a copy they can reach.
+Push only through the checks in Steps 2 and 4. If one blocks the push, make no new commit: give
+them a `git bundle` with the handoff file beside it, and write "not pushed, because <reason>" in
+the handoff.
 
 **Idempotency.** If a handoff for the same slug was written in the last few minutes of this
 session, ask: "A handoff was written <N> minutes ago. Update it or write a new one?" On update,
-add a `## Update HH:MM` section.
+add a `## Update HH:MM` section, and correct the one `## Cards` section in place.
 
 If writing the handoff fails, add it to `STATE_PAYLOAD.failures` and continue. Step 10 still
 fires, with a best-effort resume prompt built from STATE_PAYLOAD alone.
@@ -556,6 +583,9 @@ label, like 1b. It does not stop Step 10.
 ## Step 10: Emit the closeout output [ALWAYS FIRES]
 
 Recheck safety if Step 9.5 changed any artifacts. Report their final persistence state.
+
+**First, look at what you wrote, and fix the file, not the report.** Is the session save on disk?
+Does the handoff file exist? If someone else picks the work up, is there a card for each open task?
 
 > **Why this is strict.** The resume prompt is the only contract the next session inherits. If
 > it is missing, the user loses everything this turn produced: no handoff link, no next task, no

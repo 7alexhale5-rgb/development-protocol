@@ -1,5 +1,17 @@
 # Changelog
 
+## 2.12.0 - 2026-12-29
+
+- `/closeout-stack` writes a card for each open task when another person, account or agent picks
+  the work up: owner, due date, steps, why, and the check that proves it is done. A small script
+  fails a card with a blank or filler field. Approvals are copied word for word.
+- `/simplify` repeats until a pass finds nothing, up to 3 passes, and reports the count of each.
+- `/design-stack` answers an eight-row screen checklist after the critique, and compares design
+  directions by idea with labels and color hidden.
+- `/build-stack` runs the repo's own app proof when there is one and reads the diff for needless
+  complexity. `/planning-stack` asks if the plan is the simplest one that delivers everything.
+- The `/1pct` hook reads long chat logs from the end, so it no longer loads the whole file.
+
 ## 2.11.0 - 2026-12-26
 
 - research-stack can search public Claude artifacts and open their source: `scripts/explore.py`,

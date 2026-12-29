@@ -278,6 +278,8 @@ Answer yes or no for each:
 5. Is there a way to verify success?
 6. Does the plan follow existing codebase patterns?
 7. Are dependencies and prerequisites listed?
+8. Is this the simplest plan that delivers everything asked for? Cut layers, options and files
+   nobody asked for, never a requested feature.
 
 ### 5b: Revision loop
 
