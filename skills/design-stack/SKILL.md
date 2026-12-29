@@ -116,7 +116,7 @@ research is cheaper than a screen that looks like every other generated screen.
   and uses a one-viewport critique. For a quick pass on something already designed, never for a
   new screen.
 - `--persist`: save the decision record to `.interface-design/decisions/`
-- `--no-critique`: skip Step 8 (ignored when critique is mandatory; see `references/critique.md`)
+- `--no-critique`: skip Step 8's reviewer, not its screen checklist (ignored when critique is mandatory; see `references/critique.md`)
 - `--no-cache`: skip the Step 0.5 context check
 - `--no-interview`: skip the Step 2 interview
 
@@ -204,16 +204,22 @@ calling it "a utility" is how the safe path gets chosen.
    limits is not a verdict for this project.
 2. Draft **three or four treatments that differ in idea**. Each has a logline, a five-second
    feeling, one signature moment, and a lane (live 3D, scroll film, code film, type,
-   interaction). A change of palette, font or radius on the same layout is one treatment, not two.
+   interaction). Change the organizing idea, the reading path or the interaction, and keep
+   required brand elements. A change of palette, font or radius on the same layout is one
+   treatment, not two.
 3. Build each treatment's signature moment as a **working, animated prototype on the project's
    real data**, at the owner's working width, and watch it run. If your agent supports
    subagents, one builder per treatment keeps the hands different. A still image or a token table
-   is not an option to choose from.
+   is not an option to choose from. Give every treatment the same content and task, and show the
+   motion interrupted and with reduced motion on. A quiet treatment can prove itself with direct
+   manipulation, a precise response or a clearer comparison instead of extra movement.
 4. Show them side by side and let the owner pick or mix. Tokens, `DESIGN.md` and the visual spec
-   pack are written **after** the pick, from the chosen treatment.
-5. Sameness check before showing: no treatment may share its type faces, ground color or main
-   layout device with another treatment, with the last project shipped, or with the team's own
-   planning and report pages.
+   pack are written **after** the pick, from the chosen treatment. A scoped correction keeps the
+   earlier pick and skips the treatments.
+5. Sameness check before showing: compare the treatments with each other, with the last project
+   shipped and with the team's own planning and report pages, with labels and color hidden. If
+   two feel interchangeable, change the concept. A shared typeface or ground color alone proves
+   little. Never drop licensed identity, learned controls or task clarity to look different.
 
 Data honesty, access, accessibility and task-completion rules still bind every treatment. They
 limit what a number may say, not how bold the idea is.
@@ -245,7 +251,7 @@ one-line contract below.
 | 6 Generate             | By mode: `--new` writes components or installs from registries, `--refactor` edits existing files, `--generate` installs only, `--system` writes `.interface-design/system.md`, `--token` writes `tokens.json`, `--system-to-design-md` writes DESIGN.md                        | `--critique` (continue to Step 7)                           | files created or changed             |
 | 6.5 Asset kit          | Plates, icons, empty states and an Open Graph card in `public/kit/`, each listed in `ASSETS.md`. The asset check must pass or Step 7 does not count                                                                                                                             | unless `--assets`                                           | `ASSET_KIT`                          |
 | 7 Verify               | Source-to-build trace; code, configuration and data checks; the full primary journey with recovery; axe accessibility, Lighthouse, size budget, screenshots at 390, 768 and 1440, contrast, `tsc --noEmit`, DESIGN.md lint. Aesthetic observations stay advisory                | never; unavailable runtime proof stays incomplete           | `VERIFY_REPORT`                      |
-| 8 Critique             | A fresh reviewer runs the five craft tests through Handoff Contract v1 (`references/critique.md`)                                                                                                                                                                               | `--no-critique` (unless mandatory)                          | `CRITIQUE_REPORT`                    |
+| 8 Critique             | A fresh reviewer runs the five craft tests through Handoff Contract v1 (`references/critique.md`). When a screen was rendered, the builder then fixes and answers every row of `references/screen-checklist.md`; `--no-critique` does not skip it                                                                                                                                                                               | `--no-critique` (unless mandatory)                          | `CRITIQUE_REPORT`                    |
 | 8.5 Iterate loop       | Fix the top HIGH finding, re-render, critique again; stop at max rounds, at 0 HIGH, or when the same finding repeats twice                                                                                                                                                      | unless `--iterate`                                          | `ITERATION_LOG`                      |
 | 9 Persist and deliver  | With `--persist`, write `.interface-design/decisions/{date}-{goal}.md`. Always deliver a summary: mode, depth, variants, iterations, files, verify results, critique, cost                                                                                                      | never                                                       | the final report                     |
 
@@ -379,6 +385,7 @@ it does not substitute for executing the checks or reviewing their linked eviden
 | `references/quality-floor.md`      | The fidelity floor, proof strength, outcome measures, and the production-method research |
 | `references/pipeline-phases.md`    | Step 0 to 9 details: inputs, tools, outputs, failure modes. **Read for details**         |
 | `references/critique.md`           | Handoff Contract v1, the five craft tests, report format, council prompts                |
+| `references/screen-checklist.md`   | Eight questions for a rendered screen, answered by the builder in the final report       |
 | `references/registries.md`         | Eight public shadcn-format registries, the `components.json` template, a health check    |
 | `references/style-query-guide.md`  | `--style` with a style database or the free fallback                                     |
 | `references/variant-generation.md` | `--variants N` (HTML mocks or an image service), ranking, failure matrix, DTCG template  |

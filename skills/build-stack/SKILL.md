@@ -561,18 +561,24 @@ A fast loop that catches type errors and lint violations early.
 
 A complete check that everything works together.
 
+First read the diff for repeated logic, layers with one user, options nobody asked for and mixed
+responsibilities. Cut what fails, never a feature the user asked for. Then run the table. Any
+later cut starts the table again, so the saved output always describes the final code.
+
 | Check      | Command                                                                           | When                         |
 | ---------- | --------------------------------------------------------------------------------- | ---------------------------- |
 | Build      | `npm run build`, `pnpm build` or equivalent                                       | If `CAN_BUILD`               |
 | Types      | `npx tsc --noEmit` or equivalent                                                  | If `CAN_TYPECHECK`           |
 | Lint       | `npm run lint` or equivalent                                                      | If `CAN_LINT`                |
 | Tests      | `npm run test`, `pytest` or equivalent                                            | If `CAN_TEST`                |
+| App proof  | The repo's own verify skill or script, if it has one (for example `.claude/skills/verify-app/SKILL.md`) | If the repo has one; run it before the UI journey |
 | UI journey | Run the main user journey from the plan in a real browser against the running app | If the diff touches UI files |
 
 **The UI journey check degrades loudly, never silently.** If you cannot run it (no browser tool,
 no running app), write "UI journey: not run, because <reason>" in the Full Verify output and in
 the handoff. Implementation may continue, but missing required runtime proof blocks completion
-and shipping. Run the aggregate journey in the root after collecting helper results.
+and shipping. Run the aggregate journey in the root after collecting helper results. An app proof
+that fails or cannot run blocks completion the same way.
 
 Save the test output to a file (for example `.devproto/evidence/full-verify.log`) so the verify
 and review rows have something real to point at.

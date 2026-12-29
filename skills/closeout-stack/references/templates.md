@@ -7,6 +7,7 @@ The resume prompt (Step 10c), the session save (Step 5) and the handoff (Step 6)
 1. Resume prompt schema, rules and examples
 2. Session save template
 3. Handoff template
+4. Task card
 
 ---
 
@@ -236,6 +237,11 @@ mode: <eod|pivot|ship>
 
 - <blocker and who or what can clear it | none>
 
+## Approvals
+
+- "<the exact words>", <who>, <date and time>: covers <what, and nothing more>
+- Still waiting for a yes: <send, spend or deletion | none>
+
 ## Related
 
 - Session log: `.devproto/sessions/<YYYY-MM-DD>-<project-slug>.md`
@@ -249,3 +255,22 @@ mode: <eod|pivot|ship>
 Step 7.5 adds a `## Retro Findings` section before `## Related` when it has findings.
 
 A handoff with an empty Unknowns section and no proof lines is not a handoff. It is a claim.
+
+---
+
+## 4. Task card
+
+For the `## Cards` section of a handoff that someone else picks up. One card per open task, with
+all five labels filled. With nothing open, write `No open tasks.` under `## Cards`.
+
+```text
+### <task name>
+Owner: <one person, session or agent>
+Due: <date or schedule>
+Steps: <milestones, in order>
+Why: <the user's own words with the date, or the decision it comes from>
+Done signal: <where the result lands, and the check that proves it>
+```
+
+Never make up an owner, a date or a reason to get a PASS. Write `not recorded, ask <who>` with the
+real name. A guess would read as the user's own word.

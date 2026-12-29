@@ -123,6 +123,13 @@ done
 After any fix, re-run the project's tests. A simplification that breaks a test is not a
 simplification.
 
+## Repeat until a pass finds nothing
+
+Models are not deterministic, so a second pass often finds cuts the first one missed. After
+fixing, run the four tests again on the new diff. Stop when a pass changes nothing, or after 3
+passes. Report each pass's change count, such as `Passes: 3 (5, 1, 0)`. A `--check` run is one
+read-only pass and does not repeat.
+
 ## Output format
 
 Report what changed, what you left alone, and why. Save it to `.devproto/evidence/simplify.md`
@@ -144,6 +151,7 @@ as well as showing it:
 
 Diff: {N} files, +{added} -{removed} (was: +{prev_added} -{prev_removed})
 Tests: {command} -> {pass/fail}
+Passes: {count} ({changes per pass})
 Verdict: clean / fixed / borderline-only
 ```
 

@@ -271,6 +271,21 @@ class Patterns(unittest.TestCase):
             self.assertEqual(check._last_assistant_text(codex), "codex")
 
 
+class LinesBack(unittest.TestCase):
+    def test_same_lines_as_reading_the_whole_file(self):
+        big = "x" * (3 << 20)
+        for body in (b"", b"one", b"a\nb\n", b"a\r\nb\n\nc", big.encode() + b"\n" + "caf\u00e9\n".encode() * 3, b"bad \xff byte\nok\n",
+                     b"a\n" + "\u00e9".encode() + b"y" * ((1 << 20) - 1)):  # the last one splits a letter across two reads
+            with self.subTest(size=len(body)), tempfile.TemporaryDirectory() as d:
+                f = Path(d) / "log.jsonl"
+                f.write_bytes(body)
+                whole = f.read_bytes().decode("utf-8", "replace").splitlines()
+                self.assertEqual(list(check._lines_back(f)), whole[::-1])
+
+    def test_missing_file_gives_no_lines(self):
+        self.assertEqual(list(check._lines_back("/nonexistent/log.jsonl")), [])
+
+
 class HookRun(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()

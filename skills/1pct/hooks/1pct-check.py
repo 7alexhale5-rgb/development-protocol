@@ -256,13 +256,39 @@ def _extract_text(content) -> str:
     return ""
 
 
+def _lines_back(path):
+    """The lines of a chat log, last first, holding about one line at a time.
+
+    Same lines, in the same order, as reversed(Path(path).read_text(errors="replace").splitlines()).
+    Chat logs can pass 300 MB. Read whole, one took up to 3.8 GB of memory (measured 2026-12-27).
+    A log that cannot be read ends the lines; a hook must not crash on it.
+    """
+    def split(raw, ended):
+        text = raw.decode("utf-8", "replace") + ("\n" if ended else "")
+        return reversed(text.splitlines())
+
+    try:
+        with open(path, "rb") as fh:
+            pos = fh.seek(0, 2)
+            parts, ended = [], False  # parts: this line's pieces, last first
+            while pos:
+                step = min(1 << 20, pos)
+                pos -= step
+                fh.seek(pos)
+                first, *rest = fh.read(step).split(b"\n")
+                for piece in reversed(rest):
+                    parts.append(piece)
+                    yield from split(b"".join(reversed(parts)), ended)
+                    parts, ended = [], True
+                parts.append(first)
+            yield from split(b"".join(reversed(parts)), ended)
+    except OSError:
+        return
+
+
 def _last_assistant_text(transcript_path: pathlib.Path) -> str:
     """Read the JSONL transcript, return text of the final assistant message."""
-    try:
-        lines = transcript_path.read_text(errors="replace").splitlines()
-    except (OSError, UnicodeError):
-        return ""
-    for line in reversed(lines):
+    for line in _lines_back(transcript_path):
         if not line.strip():
             continue
         try:
